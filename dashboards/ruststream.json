@@ -1509,7 +1509,7 @@
       "id": 22,
       "type": "state-timeline",
       "title": "Service state",
-      "description": "Lifecycle state per service instance, from Otel::observe_health.",
+      "description": "Lifecycle state per service instance, from RunningOtel::observe_health.",
       "datasource": {
         "type": "prometheus",
         "uid": "${datasource}"

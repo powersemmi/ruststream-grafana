@@ -27,7 +27,7 @@ right (dots to underscores, `_total` on counters, unit suffixes on histograms).
 | `messaging.client.sent.messages` | `messaging_client_sent_messages_total` | counter | publishes; failures carry `error.type` |
 | `messaging.client.operation.duration` | `messaging_client_operation_duration_seconds` | histogram | the publish operation |
 | `ruststream.message.payload.size` | `ruststream_message_payload_size_bytes` | histogram | published payload sizes |
-| `ruststream.app.state` | `ruststream_app_state` | gauge | lifecycle state, 0/1 per `state` attribute (wire with `otel.observe_health(running.health())`) |
+| `ruststream.app.state` | `ruststream_app_state` | gauge | lifecycle state, 0/1 per `state` attribute (wire with `telemetry.observe_health(running.health())` on the `RunningOtel` that `Otel::start()` returns) |
 
 Common attributes: `messaging.destination.name` (the handler / subscription name, the dashboard's
 per-handler variable), `messaging.system` (set it with `.messaging_system("kafka")` on the
